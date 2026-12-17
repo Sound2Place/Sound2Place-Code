@@ -1,0 +1,133 @@
+defaults:
+  - base_config
+  - override data: base
+  - override hydra/job_logging: custom
+  - _self_
+
+hydra:
+  run:
+    dir: ./log/${exp_id}
+  output_subdir: train-${now:%Y-%m-%d_%H-%M-%S}-hydra
+
+model: collision_large_44k_v2_3s_h2
+exp_id: recaudio
+
+use_collision: true
+use_loudness_condition: false
+collision_dim: 2
+collision_train: true
+
+# ReCAudio contact conditioning & modulation (EALM + COH)
+enable_event_loudness_mod: true
+enable_height_gain_mod: true
+height_gain_gain_only: false
+
+# 2-channel deployable contact conditioning:
+#   0 = Gaussian onset pulse
+#   1 = normalized drop height
+# Event-focused flow-matching weighting + acoustic calibration & ranking losses:
+#   lambda_onset = 1.2, lambda_cal = 0.12, lambda_rank = 0.15.
+lambda_onset: 4.0
+lambda_event: 1.0
+
+loss_weight_onset: 1.2
+loss_weight_loud: 0.0
+loss_weight_rank: 0.0
+loss_weight_latent_amp: 0.0
+loss_weight_event_amp: 0.0
+loss_weight_event_amp_db: 0.12
+event_amp_db_delta: 3.0
+event_amp_db_floor_margin: 3.0
+event_amp_db_floor_weight: 0.75
+loss_weight_height_rank: 0.15
+loss_weight_silence: 0.05
+use_vae_mel_loudness_loss: true
+mel_height_rank_margin_db: 1.5
+
+freeze_backbone: true
+unfreeze_last_n_fused_blocks: 2
+trainable_prefixes:
+  - collision_input_proj.
+  - collision_scale
+  - onset_head.
+  - event_loudness_modulator.
+  - event_loudness_scale
+  - height_gain_branch.
+  - height_gain_scale
+  - final_layer.
+  - empty_clip_feat
+  - empty_sync_feat
+
+# Base MMAudio Large 44.1-kHz v2 checkpoint.
+weights: weights/mmaudio_large_44k_v2.pth
+checkpoint: null
+
+example_train: false
+mini_train: false
+vgg_oversample_rate: 1
+
+# Extracted training and validation latent memmaps (override on the CLI as needed).
+data:
+  train:
+    tsv: ./data/latents_train/memmap/video-col.tsv
+    memmap_dir: ./data/latents_train/memmap/video
+  val:
+    tag: val
+    gt_cache: ./data/latents_val/memmap/video
+    output_subdir: val
+    tsv: ./data/latents_val/memmap/video-col.tsv
+    memmap_dir: ./data/latents_val/memmap/video
+
+data_dim:
+  latent_seq_len: 130
+  clip_seq_len: 24
+  sync_seq_len: 64
+  text_seq_len: 77
+  clip_dim: 1024
+  sync_dim: 768
+  text_dim: 1024
+
+num_iterations: 50000
+# Height-rank loss forms pairs within each per-GPU batch and requires B >= 2.
+batch_size: 2
+batch_size_per_gpu: true
+eval_batch_size: 2
+learning_rate: 1.0e-4
+weight_decay: 1.0e-6
+require_8bit_adamw: false
+linear_warmup_steps: 500
+clip_grad_norm: 1.0
+
+lr_schedule: poly
+
+log_text_interval: 100
+log_extra_interval: 999999
+val_interval: 1000
+eval_interval: 999999
+save_eval_interval: 999999
+save_weights_interval: 2000
+save_checkpoint_interval: 5000
+save_copy_iterations: [10000, 20000, 25000, 50000]
+
+ema:
+  enable: false
+  start: 0
+
+sampling:
+  mean: 0.0
+  scale: 1.0
+  min_sigma: 0.0
+  method: euler
+  num_steps: 25
+
+null_condition_probability: 0.10
+cfg_strength: 4.5
+
+offline: false
+debug: false
+compile: false
+amp: true
+enable_grad_scaler: false
+seed: 14159265
+num_workers: 4
+pin_memory: false

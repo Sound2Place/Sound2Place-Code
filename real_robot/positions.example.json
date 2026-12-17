@@ -1,0 +1,30 @@
+{
+  "robot_ip": "YOUR_ROBOT_IP",
+  "note": "Copy this file to real_robot/positions.json and replace with your calibrated Dobot TCP poses (mm, degrees).",
+  "positions": {
+    "object_pick": {
+      "x": 0.0,
+      "y": -400.0,
+      "z": 500.0,
+      "rx": 180.0,
+      "ry": 0.0,
+      "rz": 0.0
+    },
+    "place_above": {
+      "x": 0.0,
+      "y": -400.0,
+      "z": 450.0,
+      "rx": 180.0,
+      "ry": 0.0,
+      "rz": 0.0
+    },
+    "place_max": {
+      "x": 0.0,
+      "y": -400.0,
+      "z": 600.0,
+      "rx": 180.0,
+      "ry": 0.0,
+      "rz": 0.0
+    }
+  }
+}

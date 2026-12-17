@@ -1,0 +1,115 @@
+<mujoco model="placement scene">
+    <include file="./asset/robotis_omy/omy.xml"/>
+
+    <visual>
+        <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+        <rgba haze="0.15 0.25 0.35 1"/>
+        <global azimuth="120" elevation="-20"/>
+    </visual>
+
+    <asset>
+        <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+        <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3"
+        markrgb="0.8 0.8 0.8" width="300" height="300"/>
+        <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
+        <mesh name="target_object_visual_mesh" file="asset/object/visual/textured.obj"/>
+        <mesh file="asset/object/collision_decomp/object_collision_0.obj" name="object_coll_0"/>
+        <mesh file="asset/object/collision_decomp/object_collision_1.obj" name="object_coll_1"/>
+        <mesh file="asset/object/collision_decomp/object_collision_2.obj" name="object_coll_2"/>
+        <mesh file="asset/object/collision_decomp/object_collision_3.obj" name="object_coll_3"/>
+        <mesh file="asset/object/collision_decomp/object_collision_4.obj" name="object_coll_4"/>
+        <mesh file="asset/object/collision_decomp/object_collision_5.obj" name="object_coll_5"/>
+        <mesh file="asset/object/collision_decomp/object_collision_6.obj" name="object_coll_6"/>
+        <mesh file="asset/object/collision_decomp/object_collision_7.obj" name="object_coll_7"/>
+        <mesh file="asset/object/collision_decomp/object_collision_8.obj" name="object_coll_8"/>
+        <mesh file="asset/object/collision_decomp/object_collision_9.obj" name="object_coll_9"/>
+        <mesh file="asset/object/collision_decomp/object_collision_10.obj" name="object_coll_10"/>
+        <mesh file="asset/object/collision_decomp/object_collision_11.obj" name="object_coll_11"/>
+        <mesh file="asset/object/collision_decomp/object_collision_12.obj" name="object_coll_12"/>
+        <mesh file="asset/object/collision_decomp/object_collision_13.obj" name="object_coll_13"/>
+        <mesh file="asset/object/collision_decomp/object_collision_14.obj" name="object_coll_14"/>
+        <mesh file="asset/object/collision_decomp/object_collision_15.obj" name="object_coll_15"/>
+        <mesh file="asset/object/collision_decomp/object_collision_16.obj" name="object_coll_16"/>
+        <mesh file="asset/object/collision_decomp/object_collision_17.obj" name="object_coll_17"/>
+        <mesh file="asset/object/collision_decomp/object_collision_18.obj" name="object_coll_18"/>
+        <mesh file="asset/object/collision_decomp/object_collision_19.obj" name="object_coll_19"/>
+        <mesh file="asset/object/collision_decomp/object_collision_20.obj" name="object_coll_20"/>
+        <mesh file="asset/object/collision_decomp/object_collision_21.obj" name="object_coll_21"/>
+        <mesh file="asset/object/collision_decomp/object_collision_22.obj" name="object_coll_22"/>
+        <mesh file="asset/object/collision_decomp/object_collision_23.obj" name="object_coll_23"/>
+        <mesh file="asset/object/collision_decomp/object_collision_24.obj" name="object_coll_24"/>
+        <mesh file="asset/object/collision_decomp/object_collision_25.obj" name="object_coll_25"/>
+        <mesh file="asset/object/collision_decomp/object_collision_26.obj" name="object_coll_26"/>
+        <mesh file="asset/object/collision_decomp/object_collision_27.obj" name="object_coll_27"/>
+        <mesh file="asset/object/collision_decomp/object_collision_28.obj" name="object_coll_28"/>
+        <mesh file="asset/object/collision_decomp/object_collision_29.obj" name="object_coll_29"/>
+        <mesh file="asset/object/collision_decomp/object_collision_30.obj" name="object_coll_30"/>
+        <mesh file="asset/object/collision_decomp/object_collision_31.obj" name="object_coll_31"/>
+        <texture name="target_object_texture" type="2d" file="asset/object/visual/texture_map.png"/>
+        <material name="m_target_object" texture="target_object_texture" specular="0.3" shininess="0.4"/>
+    </asset>
+
+    <include file="./asset/tabletop/object/object_table_asset.xml"/>
+
+    <worldbody>
+        <light pos="0 0 1.5" dir="0 0 -1" directional="true"/>
+        <geom name="floor" size="0 0 0.05" type="plane" material="groundplane"/>
+
+        <body name="table" pos="0 0 0">
+            <include file="./asset/tabletop/object/object_table_body.xml"/>
+        </body>
+
+        <body name="body_target_object" pos="0.35 0.10 0.87">
+            <freejoint/>
+            <body name="target_object">
+                <geom
+                    name="target_object_visual"
+                    type="mesh"
+                    mesh="target_object_visual_mesh"
+                    material="m_target_object"
+                    contype="0"
+                    conaffinity="0"
+                    group="2"
+                    mass="0"
+                />
+                <geom solimp="0.95 0.99 0.001" solref="0.006 1.5" density="900" friction="0.95 0.05 0.005" condim="6" type="mesh" mesh="object_coll_0" group="3" rgba="0.8 0.8 0.8 0.0"/>
+                <geom solimp="0.95 0.99 0.001" solref="0.006 1.5" density="900" friction="0.95 0.05 0.005" condim="6" type="mesh" mesh="object_coll_1" group="3" rgba="0.8 0.8 0.8 0.0"/>
+                <geom solimp="0.95 0.99 0.001" solref="0.006 1.5" density="900" friction="0.95 0.05 0.005" condim="6" type="mesh" mesh="object_coll_2" group="3" rgba="0.8 0.8 0.8 0.0"/>
+                <geom solimp="0.95 0.99 0.001" solref="0.006 1.5" density="900" friction="0.95 0.05 0.005" condim="6" type="mesh" mesh="object_coll_3" group="3" rgba="0.8 0.8 0.8 0.0"/>
+                <geom solimp="0.95 0.99 0.001" solref="0.006 1.5" density="900" friction="0.95 0.05 0.005" condim="6" type="mesh" mesh="object_coll_4" group="3" rgba="0.8 0.8 0.8 0.0"/>
+                <geom solimp="0.95 0.99 0.001" solref="0.006 1.5" density="900" friction="0.95 0.05 0.005" condim="6" type="mesh" mesh="object_coll_5" group="3" rgba="0.8 0.8 0.8 0.0"/>
+                <geom solimp="0.95 0.99 0.001" solref="0.006 1.5" density="900" friction="0.95 0.05 0.005" condim="6" type="mesh" mesh="object_coll_6" group="3" rgba="0.8 0.8 0.8 0.0"/>
+                <geom solimp="0.95 0.99 0.001" solref="0.006 1.5" density="900" friction="0.95 0.05 0.005" condim="6" type="mesh" mesh="object_coll_7" group="3" rgba="0.8 0.8 0.8 0.0"/>
+                <geom solimp="0.95 0.99 0.001" solref="0.006 1.5" density="900" friction="0.95 0.05 0.005" condim="6" type="mesh" mesh="object_coll_8" group="3" rgba="0.8 0.8 0.8 0.0"/>
+                <geom solimp="0.95 0.99 0.001" solref="0.006 1.5" density="900" friction="0.95 0.05 0.005" condim="6" type="mesh" mesh="object_coll_9" group="3" rgba="0.8 0.8 0.8 0.0"/>
+                <geom solimp="0.95 0.99 0.001" solref="0.006 1.5" density="900" friction="0.95 0.05 0.005" condim="6" type="mesh" mesh="object_coll_10" group="3" rgba="0.8 0.8 0.8 0.0"/>
+                <geom solimp="0.95 0.99 0.001" solref="0.006 1.5" density="900" friction="0.95 0.05 0.005" condim="6" type="mesh" mesh="object_coll_11" group="3" rgba="0.8 0.8 0.8 0.0"/>
+                <geom solimp="0.95 0.99 0.001" solref="0.006 1.5" density="900" friction="0.95 0.05 0.005" condim="6" type="mesh" mesh="object_coll_12" group="3" rgba="0.8 0.8 0.8 0.0"/>
+                <geom solimp="0.95 0.99 0.001" solref="0.006 1.5" density="900" friction="0.95 0.05 0.005" condim="6" type="mesh" mesh="object_coll_13" group="3" rgba="0.8 0.8 0.8 0.0"/>
+                <geom solimp="0.95 0.99 0.001" solref="0.006 1.5" density="900" friction="0.95 0.05 0.005" condim="6" type="mesh" mesh="object_coll_14" group="3" rgba="0.8 0.8 0.8 0.0"/>
+                <geom solimp="0.95 0.99 0.001" solref="0.006 1.5" density="900" friction="0.95 0.05 0.005" condim="6" type="mesh" mesh="object_coll_15" group="3" rgba="0.8 0.8 0.8 0.0"/>
+                <geom solimp="0.95 0.99 0.001" solref="0.006 1.5" density="900" friction="0.95 0.05 0.005" condim="6" type="mesh" mesh="object_coll_16" group="3" rgba="0.8 0.8 0.8 0.0"/>
+                <geom solimp="0.95 0.99 0.001" solref="0.006 1.5" density="900" friction="0.95 0.05 0.005" condim="6" type="mesh" mesh="object_coll_17" group="3" rgba="0.8 0.8 0.8 0.0"/>
+                <geom solimp="0.95 0.99 0.001" solref="0.006 1.5" density="900" friction="0.95 0.05 0.005" condim="6" type="mesh" mesh="object_coll_18" group="3" rgba="0.8 0.8 0.8 0.0"/>
+                <geom solimp="0.95 0.99 0.001" solref="0.006 1.5" density="900" friction="0.95 0.05 0.005" condim="6" type="mesh" mesh="object_coll_19" group="3" rgba="0.8 0.8 0.8 0.0"/>
+                <geom solimp="0.95 0.99 0.001" solref="0.006 1.5" density="900" friction="0.95 0.05 0.005" condim="6" type="mesh" mesh="object_coll_20" group="3" rgba="0.8 0.8 0.8 0.0"/>
+                <geom solimp="0.95 0.99 0.001" solref="0.006 1.5" density="900" friction="0.95 0.05 0.005" condim="6" type="mesh" mesh="object_coll_21" group="3" rgba="0.8 0.8 0.8 0.0"/>
+                <geom solimp="0.95 0.99 0.001" solref="0.006 1.5" density="900" friction="0.95 0.05 0.005" condim="6" type="mesh" mesh="object_coll_22" group="3" rgba="0.8 0.8 0.8 0.0"/>
+                <geom solimp="0.95 0.99 0.001" solref="0.006 1.5" density="900" friction="0.95 0.05 0.005" condim="6" type="mesh" mesh="object_coll_23" group="3" rgba="0.8 0.8 0.8 0.0"/>
+                <geom solimp="0.95 0.99 0.001" solref="0.006 1.5" density="900" friction="0.95 0.05 0.005" condim="6" type="mesh" mesh="object_coll_24" group="3" rgba="0.8 0.8 0.8 0.0"/>
+                <geom solimp="0.95 0.99 0.001" solref="0.006 1.5" density="900" friction="0.95 0.05 0.005" condim="6" type="mesh" mesh="object_coll_25" group="3" rgba="0.8 0.8 0.8 0.0"/>
+                <geom solimp="0.95 0.99 0.001" solref="0.006 1.5" density="900" friction="0.95 0.05 0.005" condim="6" type="mesh" mesh="object_coll_26" group="3" rgba="0.8 0.8 0.8 0.0"/>
+                <geom solimp="0.95 0.99 0.001" solref="0.006 1.5" density="900" friction="0.95 0.05 0.005" condim="6" type="mesh" mesh="object_coll_27" group="3" rgba="0.8 0.8 0.8 0.0"/>
+                <geom solimp="0.95 0.99 0.001" solref="0.006 1.5" density="900" friction="0.95 0.05 0.005" condim="6" type="mesh" mesh="object_coll_28" group="3" rgba="0.8 0.8 0.8 0.0"/>
+                <geom solimp="0.95 0.99 0.001" solref="0.006 1.5" density="900" friction="0.95 0.05 0.005" condim="6" type="mesh" mesh="object_coll_29" group="3" rgba="0.8 0.8 0.8 0.0"/>
+                <geom solimp="0.95 0.99 0.001" solref="0.006 1.5" density="900" friction="0.95 0.05 0.005" condim="6" type="mesh" mesh="object_coll_30" group="3" rgba="0.8 0.8 0.8 0.0"/>
+                <geom solimp="0.95 0.99 0.001" solref="0.006 1.5" density="900" friction="0.95 0.05 0.005" condim="6" type="mesh" mesh="object_coll_31" group="3" rgba="0.8 0.8 0.8 0.0"/>
+                <site name="object_rim_center" pos="-0.0148 -0.0437 0.0520" size="0.005" rgba="0 0 0 0"/>
+                <site name="object_rim_py" pos="-0.0109 0.0363 0.0522" size="0.006" rgba="0 0 0 0"/>
+                <site name="object_rim_ny" pos="-0.0222 -0.1243 0.0520" size="0.006" rgba="0 0 0 0"/>
+                <site name="object_rim_px" pos="0.0659 -0.0456 0.0518" size="0.005" rgba="0 0 0 0"/>
+                <site name="object_rim_nx" pos="-0.0956 -0.0441 0.0515" size="0.005" rgba="0 0 0 0"/>
+            </body>
+        </body>
+    </worldbody>
+</mujoco>

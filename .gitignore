@@ -1,0 +1,33 @@
+# Python caches & test artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Model weights, datasets & proprietary 3D assets (user-supplied)
+ReCAudio/weights/
+ReCAudio/ext_weights/
+ReCAudio/log/
+ReCAudio/output/
+ReCAudio/data/
+asset/*
+!asset/README.md
+
+# SAC & real-robot runtime outputs
+sac_train/checkpoints/
+sac_train/runs/
+sac_train/log/
+sac_train/tmp_audio/
+sac_train/videos/
+real_robot/data_real/
+real_robot/positions.json
+evaluation_summary.json
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

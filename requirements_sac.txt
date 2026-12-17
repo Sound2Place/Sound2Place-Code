@@ -1,0 +1,14 @@
+numpy>=1.24
+torch>=2.5
+torchaudio>=2.5
+mujoco>=3.2
+opencv-python>=4.8
+matplotlib>=3.7
+tensorboard>=2.11
+ikpy>=3.4
+scipy>=1.10
+soundfile>=0.12
+tqdm>=4.66
+pandas>=2.0
+PyYAML>=6.0
+pytest>=7.4

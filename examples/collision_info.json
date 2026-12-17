@@ -1,0 +1,14 @@
+{
+  "contact_t": 1.0,
+  "drop_height_mm": 10.0,
+  "effective_mass": 0.25,
+  "collision_events": [
+    {
+      "start_t": 1.0,
+      "end_t": 1.08,
+      "peak_force": 20.0,
+      "impulse": 0.15,
+      "contact_vel": 0.2
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# Default dataset paths — override on the CLI or edit for your extracted latents.
+train:
+  tsv: ./data/latents_train/memmap/video-col.tsv
+  memmap_dir: ./data/latents_train/memmap/video
+
+val:
+  tag: val
+  gt_cache: ./data/latents_val/memmap/video
+  output_subdir: val
+  tsv: ./data/latents_val/memmap/video-col.tsv
+  memmap_dir: ./data/latents_val/memmap/video
